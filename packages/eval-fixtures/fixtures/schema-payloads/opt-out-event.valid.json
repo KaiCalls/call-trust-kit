@@ -1,0 +1,11 @@
+{
+  "eventId": "0b9c1d2e-0000-4a00-8a00-0000000000bb",
+  "phone": "+15555550150",
+  "eventType": "opt_out",
+  "channel": "both",
+  "reason": "sms_stop",
+  "keyword": "STOP",
+  "mustHonorBy": "2026-07-11T14:30:00Z",
+  "occurredAt": "2026-06-27T14:30:00Z",
+  "source": "inbound_sms"
+}

@@ -1,0 +1,9 @@
+{
+  "country": "US",
+  "targetStates": ["TX", "CA", "FL"],
+  "callingWindow": { "start": 9, "end": 20 },
+  "aiDisclosureMode": "always",
+  "recordingDisclosureMode": "state_gated",
+  "recordingEnabled": true,
+  "channels": ["voice", "sms"]
+}

@@ -1,0 +1,9 @@
+{
+  "country": "US",
+  "targetStates": ["CA", "PA"],
+  "callingWindow": { "start": 6, "end": 23 },
+  "aiDisclosureMode": "never",
+  "recordingDisclosureMode": "never",
+  "recordingEnabled": true,
+  "channels": ["voice"]
+}

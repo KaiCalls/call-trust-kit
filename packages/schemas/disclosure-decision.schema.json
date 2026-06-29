@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kaicalls.github.io/call-trust-kit/schemas/v1/disclosure-decision.schema.json",
+  "title": "Disclosure Decision",
+  "description": "Audit-grade record of why a call did or did not require an AI and/or recording disclosure. NOT LEGAL ADVICE — engineering output only; interpretations marked [VERIFY] need counsel review.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "generated_at",
+    "caller_state",
+    "recording_enabled",
+    "recording_disclosure_played",
+    "ai_disclosure_played",
+    "disclosure_text",
+    "recording",
+    "ai"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "description": "Semver of the producing engine." },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "business_name": { "type": ["string", "null"] },
+    "business_category": { "type": ["string", "null"] },
+    "caller_state": {
+      "type": ["string", "null"],
+      "description": "Resolved US state code, or null if unknown.",
+      "pattern": "^[A-Z]{2}$"
+    },
+    "caller_state_source": { "enum": ["area_code", "business_fallback", "unknown"] },
+    "caller_state_confidence": { "enum": ["high", "medium", "none"] },
+    "caller_state_reason": { "type": "string" },
+    "caller_area_code": { "type": ["string", "null"], "pattern": "^[0-9]{3}$" },
+    "recording_enabled": { "type": "boolean" },
+    "recording_disclosure_played": { "type": "boolean" },
+    "ai_disclosure_played": { "type": "boolean" },
+    "disclosure_text": { "type": "string", "description": "Exact text shown/spoken (may be empty)." },
+    "recording": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "requirement", "reason"],
+      "properties": {
+        "mode": { "enum": ["always", "state_gated", "never"] },
+        "requirement": { "enum": ["one_party", "two_party", "notification", "unknown"] },
+        "reason": { "type": "string" },
+        "message": { "type": ["string", "null"] }
+      }
+    },
+    "ai": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "requirement", "reason"],
+      "properties": {
+        "mode": { "enum": ["always", "state_gated", "never"] },
+        "requirement": { "enum": ["none", "required", "future", "limited", "unknown"] },
+        "reason": { "type": "string" },
+        "message": { "type": ["string", "null"] }
+      }
+    },
+    "unknown_state_policy": { "type": "string" }
+  },
+  "examples": [
+    {
+      "schema_version": "1.0.0",
+      "generated_at": "2026-06-27T15:04:05Z",
+      "business_name": "Cedar Grove Dental",
+      "business_category": "dental office",
+      "caller_state": "CA",
+      "caller_state_source": "area_code",
+      "caller_state_confidence": "high",
+      "caller_state_reason": "caller area code matched a known US state",
+      "caller_area_code": "415",
+      "recording_enabled": true,
+      "recording_disclosure_played": true,
+      "ai_disclosure_played": true,
+      "disclosure_text": "You are speaking with an AI assistant for this business. This call may be recorded for quality and training purposes.",
+      "recording": {
+        "mode": "state_gated",
+        "requirement": "two_party",
+        "reason": "CA requires all-party consent or recording notice",
+        "message": "This call may be recorded for quality and training purposes."
+      },
+      "ai": {
+        "mode": "state_gated",
+        "requirement": "required",
+        "reason": "CA has a state-gated AI disclosure requirement",
+        "message": "You are speaking with an AI assistant for this business."
+      },
+      "unknown_state_policy": "If caller state cannot be inferred, use the business-state fallback; if still unknown, disclose for high-risk use cases. [VERIFY]"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-06-27T15:04:05Z",
+  "business_name": "Cedar Grove Dental",
+  "business_category": "dental office",
+  "caller_state": "CA",
+  "caller_state_source": "area_code",
+  "caller_state_confidence": "high",
+  "caller_state_reason": "caller area code matched a known US state",
+  "caller_area_code": "415",
+  "recording_enabled": true,
+  "recording_disclosure_played": true,
+  "ai_disclosure_played": true,
+  "disclosure_text": "You are speaking with an AI assistant for this business. This call may be recorded for quality and training purposes.",
+  "recording": {
+    "mode": "state_gated",
+    "requirement": "two_party",
+    "reason": "CA requires all-party consent or recording notice",
+    "message": "This call may be recorded for quality and training purposes."
+  },
+  "ai": {
+    "mode": "state_gated",
+    "requirement": "required",
+    "reason": "CA has a state-gated AI disclosure requirement",
+    "message": "You are speaking with an AI assistant for this business."
+  },
+  "unknown_state_policy": "If caller state cannot be inferred, use the business-state fallback; if still unknown, disclose for high-risk use cases. [VERIFY]"
+}

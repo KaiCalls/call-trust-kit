@@ -1,0 +1,32 @@
+{
+  "name": "@kaicalls/call-trust-cli",
+  "version": "1.0.0",
+  "description": "The call-trust CLI — lint outbound configs, audit call transcripts, render consent templates, validate trust-artifact payloads, and run the number-health engine. Not legal advice.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "call-trust": "./dist/index.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": ["dist", "src", "README.md"],
+  "scripts": {
+    "build": "tsc --build"
+  },
+  "dependencies": {
+    "@kaicalls/call-trust-schemas": "workspace:*",
+    "@kaicalls/compliance-rules": "workspace:*",
+    "@kaicalls/consent-templates": "workspace:*",
+    "@kaicalls/number-health": "workspace:*",
+    "@kaicalls/transcript-auditor": "workspace:*"
+  },
+  "optionalDependencies": {
+    "yaml": "^2.5.0"
+  },
+  "keywords": ["cli", "tcpa", "compliance", "lint", "consent-template", "number-health"],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/KaiCalls/call-trust-kit.git",
+    "directory": "cli"
+  }
+}

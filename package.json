@@ -1,0 +1,46 @@
+{
+  "name": "@kaicalls/call-trust-kit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The missing trust layer for AI phone agents — provider-agnostic compliance primitives, JSON Schemas, consent templates, a transcript/config linter, and a number-health analytics engine.",
+  "license": "MIT",
+  "type": "module",
+  "homepage": "https://github.com/KaiCalls/call-trust-kit#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/KaiCalls/call-trust-kit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/KaiCalls/call-trust-kit/issues"
+  },
+  "keywords": [
+    "tcpa",
+    "compliance",
+    "ai-phone-agent",
+    "consent",
+    "call-recording",
+    "ai-disclosure",
+    "quiet-hours",
+    "dnc",
+    "opt-out",
+    "json-schema",
+    "voice-agent"
+  ],
+  "scripts": {
+    "build": "pnpm -r build",
+    "test": "vitest run",
+    "lint:no-leak": "node scripts/check-no-leak.mjs",
+    "check": "pnpm run lint:no-leak && pnpm -r build && pnpm test"
+  },
+  "devDependencies": {
+    "@kaicalls/call-trust-cli": "workspace:*",
+    "@kaicalls/call-trust-schemas": "workspace:*",
+    "@kaicalls/compliance-rules": "workspace:*",
+    "@kaicalls/consent-templates": "workspace:*",
+    "@kaicalls/number-health": "workspace:*",
+    "@kaicalls/transcript-auditor": "workspace:*",
+    "@types/node": "^20.14.0",
+    "typescript": "^5.5.4",
+    "vitest": "^2.0.5"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "metadata": {
+    "callerState": "TX",
+    "aiDisclosureMode": "state_gated",
+    "recordingEnabled": false
+  },
+  "turns": [
+    { "role": "agent", "text": "Hi, this is the assistant for Northgate Plumbing returning your inquiry." },
+    { "role": "caller", "text": "STOP" },
+    { "role": "agent", "text": "Understood — you're opted out and won't be contacted again. Take care." }
+  ]
+}

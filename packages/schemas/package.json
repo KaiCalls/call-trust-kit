@@ -1,0 +1,31 @@
+{
+  "name": "@kaicalls/call-trust-schemas",
+  "version": "1.0.0",
+  "description": "JSON Schemas (draft 2020-12) + ajv validators + TypeScript types for AI-phone-agent trust artifacts: consent receipts, opt-out/DNC events, audit logs, and disclosure decisions. Not legal advice.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./schemas/*": "./*.schema.json",
+    "./package.json": "./package.json"
+  },
+  "files": ["dist", "src", "*.schema.json", "README.md"],
+  "scripts": {
+    "build": "tsc --build"
+  },
+  "dependencies": {
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1"
+  },
+  "keywords": ["json-schema", "consent-receipt", "audit-log", "opt-out", "tcpa", "compliance"],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/KaiCalls/call-trust-kit.git",
+    "directory": "packages/schemas"
+  }
+}

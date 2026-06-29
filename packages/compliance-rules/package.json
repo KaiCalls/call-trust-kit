@@ -1,0 +1,26 @@
+{
+  "name": "@kaicalls/compliance-rules",
+  "version": "1.0.0",
+  "description": "Pure, dependency-free TCPA/telecom compliance decision functions: 51-jurisdiction recording + AI-disclosure matrix, disclosure engine, caller-state inference, country calling-hours, quiet-hours, consent reducer, and compliance gate. Not legal advice.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": ["dist", "src", "README.md"],
+  "scripts": {
+    "build": "tsc --build"
+  },
+  "keywords": ["tcpa", "compliance", "ai-disclosure", "call-recording", "quiet-hours", "consent", "dnc"],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/KaiCalls/call-trust-kit.git",
+    "directory": "packages/compliance-rules"
+  }
+}

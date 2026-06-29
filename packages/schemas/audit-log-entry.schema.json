@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kaicalls.github.io/call-trust-kit/schemas/v1/audit-log-entry.schema.json",
+  "title": "Audit Log Entry",
+  "description": "A generic, append-only compliance audit line for consent/disclosure changes. NOT LEGAL ADVICE. No PII beyond the phone number is required.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["entryId", "occurredAt", "action", "channel", "phone", "newStatus"],
+  "properties": {
+    "entryId": { "type": "string", "format": "uuid" },
+    "occurredAt": { "type": "string", "format": "date-time" },
+    "action": {
+      "enum": ["opt_in", "opt_out", "revoke", "update", "create", "disclosure_played"]
+    },
+    "channel": { "enum": ["sms", "voice", "both"] },
+    "phone": { "type": "string", "pattern": "^\\+[1-9]\\d{6,14}$" },
+    "previousStatus": {
+      "type": ["string", "null"],
+      "enum": ["pending", "opted_in", "opted_out", "revoked", null]
+    },
+    "newStatus": { "enum": ["pending", "opted_in", "opted_out", "revoked"] },
+    "source": { "type": "string" },
+    "sourceDetails": {
+      "type": "object",
+      "description": "Free-form context, e.g. { callId, recordingDisclosurePlayed, aiDisclosurePlayed, callerState, callerStateSource }.",
+      "additionalProperties": true
+    },
+    "consentLanguage": { "type": ["string", "null"], "description": "Text proof of what was shown/spoken." },
+    "actor": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["type"],
+      "properties": {
+        "type": { "enum": ["system", "user", "agent"] },
+        "id": { "type": "string" }
+      }
+    }
+  },
+  "examples": [
+    {
+      "entryId": "7a8b9c0d-0000-4a00-8a00-000000000003",
+      "occurredAt": "2026-06-27T15:04:05Z",
+      "action": "disclosure_played",
+      "channel": "voice",
+      "phone": "+15555550175",
+      "previousStatus": "pending",
+      "newStatus": "pending",
+      "source": "call_disclosure",
+      "sourceDetails": {
+        "callId": "call_demo_001",
+        "recordingDisclosurePlayed": true,
+        "aiDisclosurePlayed": true,
+        "callerState": "CA",
+        "callerStateSource": "area_code"
+      },
+      "consentLanguage": "You are speaking with an AI assistant for this business. This call may be recorded for quality and training purposes.",
+      "actor": { "type": "system" }
+    }
+  ]
+}

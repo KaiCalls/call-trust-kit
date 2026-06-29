@@ -1,0 +1,15 @@
+{
+  "metadata": {
+    "callerState": "CA",
+    "aiDisclosureMode": "state_gated",
+    "recordingDisclosureMode": "state_gated",
+    "recordingEnabled": false,
+    "businessCategory": "dental office",
+    "referenceDate": "2025-06-01"
+  },
+  "turns": [
+    { "role": "agent", "text": "Hi, thanks for calling Cedar Grove Dental! How can I help you today?", "startMs": 0 },
+    { "role": "caller", "text": "I'd like to book a cleaning for next week.", "startMs": 3200 },
+    { "role": "agent", "text": "Sure, I can help with that. What day works best?", "startMs": 6100 }
+  ]
+}

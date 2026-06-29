@@ -1,0 +1,19 @@
+{
+  "entryId": "7a8b9c0d-0000-4a00-8a00-0000000000cc",
+  "occurredAt": "2026-06-27T15:04:05Z",
+  "action": "disclosure_played",
+  "channel": "voice",
+  "phone": "+15555550175",
+  "previousStatus": "pending",
+  "newStatus": "pending",
+  "source": "call_disclosure",
+  "sourceDetails": {
+    "callId": "call_demo_001",
+    "recordingDisclosurePlayed": true,
+    "aiDisclosurePlayed": true,
+    "callerState": "CA",
+    "callerStateSource": "area_code"
+  },
+  "consentLanguage": "You are speaking with an AI assistant for this business. This call may be recorded for quality and training purposes.",
+  "actor": { "type": "system" }
+}

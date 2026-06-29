@@ -1,0 +1,29 @@
+{
+  "name": "@kaicalls/transcript-auditor",
+  "version": "1.0.0",
+  "description": "Pluggable compliance linter for AI-phone-agent call transcripts and outbound configs — disclosure-present and opt-out-honored rules. Not legal advice.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": ["dist", "src", "README.md"],
+  "scripts": {
+    "build": "tsc --build"
+  },
+  "dependencies": {
+    "@kaicalls/compliance-rules": "workspace:*"
+  },
+  "keywords": ["transcript", "linter", "compliance", "audit", "ai-disclosure", "opt-out"],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/KaiCalls/call-trust-kit.git",
+    "directory": "packages/transcript-auditor"
+  }
+}

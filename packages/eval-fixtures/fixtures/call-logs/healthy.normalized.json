@@ -1,0 +1,8 @@
+[
+  { "ownedNumberHash": "demohashhealthy0000000000000001", "direction": "outbound", "startedAt": "2026-06-26T16:00:00Z", "answered": true, "durationS": 52, "disposition": "connected", "carrier": "ExampleMobile", "attestation": "A" },
+  { "ownedNumberHash": "demohashhealthy0000000000000001", "direction": "outbound", "startedAt": "2026-06-26T17:10:00Z", "answered": true, "durationS": 38, "disposition": "connected", "carrier": "ExampleMobile", "attestation": "A" },
+  { "ownedNumberHash": "demohashhealthy0000000000000001", "direction": "outbound", "startedAt": "2026-06-25T15:00:00Z", "answered": false, "durationS": 0, "disposition": "no_answer", "carrier": "ExampleMobile", "attestation": "A" },
+  { "ownedNumberHash": "demohashhealthy0000000000000001", "direction": "outbound", "startedAt": "2026-06-25T18:30:00Z", "answered": true, "durationS": 61, "disposition": "connected", "carrier": "ExampleFiber", "attestation": "A" },
+  { "ownedNumberHash": "demohashhealthy0000000000000001", "direction": "outbound", "startedAt": "2026-06-24T14:00:00Z", "answered": true, "durationS": 44, "disposition": "connected", "carrier": "ExampleFiber", "attestation": "A" },
+  { "ownedNumberHash": "demohashhealthy0000000000000001", "direction": "outbound", "startedAt": "2026-06-24T19:20:00Z", "answered": false, "durationS": 0, "disposition": "voicemail", "carrier": "ExampleFiber", "attestation": "A" }
+]

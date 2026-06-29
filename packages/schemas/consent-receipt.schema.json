@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kaicalls.github.io/call-trust-kit/schemas/v1/consent-receipt.schema.json",
+  "title": "Consent Receipt",
+  "description": "A portable, signable record proving consent/disclosure state for a phone number at a point in time. NOT LEGAL ADVICE. The only PII a receipt requires is the subject phone number; everything else is caller-supplied.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "receiptId", "subject", "channel", "status", "source", "occurredAt"],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "description": "Semver of the kit that produced this receipt."
+    },
+    "receiptId": { "type": "string", "format": "uuid" },
+    "subject": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["phone"],
+      "properties": {
+        "phone": {
+          "type": "string",
+          "pattern": "^\\+[1-9]\\d{6,14}$",
+          "description": "Consumer phone in E.164."
+        }
+      }
+    },
+    "channel": { "enum": ["sms", "voice", "both"] },
+    "status": { "enum": ["pending", "opted_in", "opted_out", "revoked"] },
+    "source": {
+      "enum": [
+        "web_form",
+        "sms_keyword",
+        "manual_entry",
+        "api",
+        "import",
+        "inbound_call",
+        "recording_disclosure",
+        "ai_disclosure",
+        "call_disclosure"
+      ]
+    },
+    "consentLanguage": {
+      "type": "string",
+      "description": "Exact text shown or spoken to the consumer (audit proof)."
+    },
+    "disclosure": {
+      "$ref": "https://kaicalls.github.io/call-trust-kit/schemas/v1/disclosure-decision.schema.json",
+      "description": "Embedded disclosure decision when the source was a call."
+    },
+    "occurredAt": { "type": "string", "format": "date-time" },
+    "proof": {
+      "type": "object",
+      "description": "Caller-supplied evidence (e.g. message id, IP, recording URL). Free-form; never PII-required.",
+      "additionalProperties": true
+    },
+    "retentionPolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "years": { "type": "integer", "minimum": 0, "default": 4 }
+      }
+    }
+  },
+  "examples": [
+    {
+      "schemaVersion": "1.0.0",
+      "receiptId": "f1c0a2de-0000-4a00-8a00-000000000001",
+      "subject": { "phone": "+15555550123" },
+      "channel": "sms",
+      "status": "opted_in",
+      "source": "web_form",
+      "consentLanguage": "By submitting, you agree to receive text messages. Reply STOP to opt out.",
+      "occurredAt": "2026-06-27T14:10:00Z",
+      "proof": { "formId": "contact-2026", "ipAddress": "203.0.113.10" },
+      "retentionPolicy": { "years": 4 }
+    }
+  ]
+}

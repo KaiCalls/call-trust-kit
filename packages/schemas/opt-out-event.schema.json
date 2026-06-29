@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kaicalls.github.io/call-trust-kit/schemas/v1/opt-out-event.schema.json",
+  "title": "Opt-Out / DNC Event",
+  "description": "An append-only event for opt-out / opt-in / do-not-call changes. NOT LEGAL ADVICE. Invariant: opt-out always wins — an opt_out/revoke can only be cleared by an explicit opt_in event.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["eventId", "phone", "eventType", "channel", "occurredAt", "source"],
+  "properties": {
+    "eventId": { "type": "string", "format": "uuid" },
+    "phone": { "type": "string", "pattern": "^\\+[1-9]\\d{6,14}$", "description": "E.164." },
+    "eventType": { "enum": ["opt_out", "opt_in", "dnc_add", "dnc_remove", "revoke"] },
+    "channel": {
+      "enum": ["sms", "voice", "both"],
+      "description": "Scope of the event (maps to blockSms / blockVoice)."
+    },
+    "reason": { "enum": ["consumer_request", "complaint", "legal", "manual", "sms_stop"] },
+    "keyword": {
+      "type": ["string", "null"],
+      "description": "Matched STOP/START/etc. keyword, when applicable."
+    },
+    "mustHonorBy": {
+      "type": "string",
+      "format": "date-time",
+      "description": "occurredAt + 10 business days (FCC opt-out rule, effective April 2025). [VERIFY] business-day computation for your jurisdiction."
+    },
+    "occurredAt": { "type": "string", "format": "date-time" },
+    "source": {
+      "type": "string",
+      "description": "Where the event originated (e.g. inbound_sms, agent_console, csv_import)."
+    }
+  },
+  "examples": [
+    {
+      "eventId": "0b9c1d2e-0000-4a00-8a00-000000000002",
+      "phone": "+15555550150",
+      "eventType": "opt_out",
+      "channel": "both",
+      "reason": "sms_stop",
+      "keyword": "STOP",
+      "mustHonorBy": "2026-07-11T14:30:00Z",
+      "occurredAt": "2026-06-27T14:30:00Z",
+      "source": "inbound_sms"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "name": "@kaicalls/number-health",
+  "version": "1.0.0",
+  "description": "Provider-agnostic phone-number health engine: answer-rate trend + changepoint and carrier-failure-spike detection over a normalized, hashed call log. Computes the math, not the (paywalled) spam-label data. Not legal or deliverability advice.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": ["dist", "src", "REPUTATION.md", "README.md"],
+  "scripts": {
+    "build": "tsc --build"
+  },
+  "keywords": ["phone-number-health", "answer-rate", "carrier-reputation", "spam-label", "stir-shaken", "deliverability"],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/KaiCalls/call-trust-kit.git",
+    "directory": "packages/number-health"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": "1.0.0",
+  "receiptId": "f1c0a2de-0000-4a00-8a00-0000000000aa",
+  "subject": { "phone": "+15555550123" },
+  "channel": "sms",
+  "status": "opted_in",
+  "source": "web_form",
+  "consentLanguage": "By submitting, you agree to receive text messages. Reply STOP to opt out.",
+  "occurredAt": "2026-06-27T14:10:00Z",
+  "proof": { "formId": "contact-2026", "ipAddress": "203.0.113.10" },
+  "retentionPolicy": { "years": 4 }
+}
