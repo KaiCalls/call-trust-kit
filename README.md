@@ -8,7 +8,7 @@
 <br><br>
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-111827?style=flat-square)](LICENSE)
-[![Tests](https://img.shields.io/badge/tests-72_passing-2563EB?style=flat-square)](#use-it-from-source)
+[![Tests](https://img.shields.io/badge/tests-72-2563EB?style=flat-square)](#use-it-from-source)
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-2563EB?style=flat-square)](tsconfig.base.json)
 [![Jurisdictions](https://img.shields.io/badge/US_jurisdictions-51-111827?style=flat-square)](#jurisdiction-scope)
 
@@ -18,11 +18,12 @@
 
 ---
 
-**The trust layer every AI phone agent needs and no framework ships.** Voice frameworks hand you audio in and audio out. Whether you may dial this number at this hour, what you must say in the first sentence, and what happens when the caller says "stop" are left to you. call-trust-kit is that layer: pure functions, JSON Schemas, templates and a CLI you drop into any stack.
+**Consent, disclosure, quiet-hours and opt-out rules for AI phone agents, as code you can test.** Voice frameworks hand you audio in and audio out. Whether you may dial this number at this hour, what you must say in the first sentence, and what happens when the caller says "stop" are left to you. call-trust-kit is that layer: pure functions, JSON Schemas, templates and a CLI you drop into any stack.
 
 ```text
-$ call-trust audit opt-out-spoken-violation.json
+$ call-trust audit packages/eval-fixtures/fixtures/transcripts/opt-out-spoken-violation.json
 
+call-trust audit — packages/eval-fixtures/fixtures/transcripts/opt-out-spoken-violation.json
   [ERROR] opt-out-honored (turn 1): caller opted out but the agent did not acknowledge the opt-out
   [ERROR] opt-out-honored (turn 2): agent continued soliciting after the caller opted out
 
@@ -61,7 +62,7 @@ That is a real run against a bundled fixture. Violations exit non-zero, so the s
 
 ## Install
 
-Run it from source today. npm packages are next on the [roadmap](#roadmap).
+Run it from source. npm packages are next on the [roadmap](#roadmap).
 
 ### Use it from source
 
@@ -69,34 +70,18 @@ Run it from source today. npm packages are next on the [roadmap](#roadmap).
 git clone https://github.com/KaiCalls/call-trust-kit.git
 cd call-trust-kit
 pnpm install
-pnpm -r build      # build every package + the CLI (see note below)
+pnpm -r build      # build every package and the CLI
 pnpm check         # lint:no-leak + build + test  (72 tests)
 ```
 
-> **Build command note.** Use **`pnpm -r build`** (or `pnpm check`), not
-> `pnpm build`. At a pnpm **workspace root**, `pnpm run build` can mis-dispatch on
-> some pnpm/Windows setups (it tries to `exec` instead of running the script and
-> prints `packages field missing or empty`). `pnpm -r build` builds each package
-> reliably; `pnpm -w run build` and `npm run build` also work.
-
-After `pnpm -r build` you can run the CLI and import the packages from inside the
-workspace — see [CLI](#cli) and [Quickstart](#quickstart).
-
-### Once published to npm
-
-```bash
-pnpm add @kaicalls/compliance-rules @kaicalls/call-trust-schemas
-# optional
-pnpm add @kaicalls/consent-templates @kaicalls/transcript-auditor @kaicalls/number-health
-pnpm add -D @kaicalls/call-trust-cli   # provides the `call-trust` binary
-```
+Build with `pnpm -r build`. Then run the CLI and import the packages from inside
+the workspace: see [CLI](#cli) and [Quickstart](#quickstart).
 
 ## Quickstart
 
-> The TypeScript snippets below import the published packages. Until those are on
-> npm, run them **from inside the cloned workspace** (after `pnpm -r build`) — e.g.
-> save a `.mjs` at the repo root and `node yourfile.mjs` — so the `workspace:*`
-> deps resolve. The [CLI](#cli) needs no import path and works the same either way.
+> Run these snippets from inside the cloned workspace after `pnpm -r build`: save a
+> `.mjs` at the repo root and run `node yourfile.mjs`. The [CLI](#cli) works from
+> anywhere in the clone.
 
 ### Decide what to disclose on a call
 
@@ -124,12 +109,12 @@ const gate = evaluateComplianceGate({ consentStatus: 'opted_in', dncBlocked: fal
 const okToDial = quiet.allowed && gate.allowed; // else use quiet.nextAllowedTime
 ```
 
-**`checkQuietHours(input, fallbackTimezone?, now?)` — read this for a TCPA gate:**
+**`checkQuietHours(input, fallbackTimezone?, now?)`: read this for a TCPA gate**
 
 - The check runs against the **callee's** local time, resolved in this priority:
   **`input.timezone` → area-code (US/CA) → `input.state` (US) → the country
   rule's default → `fallbackTimezone`.** So the 2nd arg is only a *last-resort
-  fallback*, not "the timezone to check against" — in the example above `+1 214…`
+  fallback*, not "the timezone to check against". In the example above, `+1 214…`
   auto-resolves to `America/Chicago` and `'America/New_York'` is never used.
 - The 3rd arg, **`now`**, is an injectable `Date` for deterministic gating/tests.
   Omit it in production; pass it to prove a block:
@@ -154,16 +139,15 @@ deriveConsentTransition('opted_out', { type: 'inbound_message', keyword: 'hi aga
 
 ### CLI
 
-The `call-trust` binary lives in the [`cli`](cli) package. Until it's published,
-get it from the clone — after `pnpm install && pnpm -r build` either form works:
+The `call-trust` binary lives in the [`cli`](cli) package. After
+`pnpm install && pnpm -r build`, either form works:
 
 ```bash
 pnpm exec call-trust --help          # bin is linked into node_modules/.bin
 node cli/dist/index.js --help        # or invoke the built entrypoint directly
 ```
 
-Once published you'd `pnpm add -D @kaicalls/call-trust-cli` and call `call-trust`
-on your PATH. The five commands:
+The five commands:
 
 ```bash
 call-trust lint <config.json|config.yaml> [--json]
@@ -192,7 +176,7 @@ Violations exit non-zero (CI-friendly); clean inputs exit `0`.
 
 #### `lint` config fields
 
-`lint` reads a JSON (or YAML) outbound config with these fields — copy
+`lint` reads a JSON (or YAML) outbound config with these fields. Copy
 [`outbound-config.valid.json`](packages/eval-fixtures/fixtures/configs/outbound-config.valid.json)
 as a starting point:
 
@@ -223,10 +207,9 @@ findings = json.loads(out.stdout)["findings"]   # exit code 1 == violations foun
 ```
 
 The same pattern works for `audit --json`, `validate`, `consent-template
---format json`, and `number-health --format json`. The Pipecat adapter is
-illustrative Python only (it does **not** import the kit); the CLI-as-JSON bridge
-above is the supported way to consume the kit's decisions from Python today, until
-a native port lands (see [Roadmap](#roadmap)).
+--format json`, and `number-health --format json`. The Pipecat adapter shows
+the three touchpoints in Python; call the kit from Python through the CLI's JSON
+output, as above.
 
 ## Packages
 
@@ -253,33 +236,26 @@ a native port lands (see [Roadmap](#roadmap)).
 v1 covers a **US 51-jurisdiction** recording/AI matrix and **7-country**
 calling-hours (US, CA, AU, GB, NZ, IE, DE). Everything else resolves to a
 conservative "unknown" default, documented as such. The matrix is dated
-(`STATE_LAWS_AS_OF`); laws change — PRs with sourced corrections are welcome.
+(`STATE_LAWS_AS_OF`); laws change, and PRs with sourced corrections are welcome.
 
 ## Roadmap
 
 v1 ships the schemas, rule engine, templates, linter, number-health engine,
 CLI and four adapter examples. Next up:
 
-- **npm publish + CI.** The packages are **not on npm yet**, so today the only
-  install path is [from source](#use-it-from-source). `pnpm check` is
-  green locally, but an automated lint+test+publish GitHub Action is not wired yet,
-  and the packages have no published tarball / changelog — every package is `1.0.0`
-  with `workspace:*` internal deps. Treat upgrade-safety guarantees as unestablished
-  until publish + CI land. (Publishing also makes the `pnpm add` / bare `call-trust`
-  paths work; until then use `pnpm exec call-trust` / `node cli/dist/index.js`.)
-- **Pipecat adapter is illustrative Python.** It shows the three touchpoints and
-  event shapes but cannot `import` the TypeScript kit; the JavaScript adapter
-  examples import and call the kit directly. A Python port of the rules is future
-  work.
+- **npm publish + CI.** Publish every package to npm and run lint, test and
+  publish in a GitHub Action. Today `pnpm check` runs the suite locally.
+- **Native Python port.** The Pipecat adapter shows the touchpoints and event
+  shapes in Python; a Python port of the rules comes next.
 - **Spoken opt-out detection is English-only and pattern-based** (`SPOKEN_OPT_OUT_PATTERNS`),
-  not a classifier — extend it for other languages / phrasings.
+  not a classifier. Extend it for other languages / phrasings.
 - **Area-code map covers all 51 jurisdictions but not every NANPA code.** It is a
   curated geographic subset (non-geographic, toll-free, and overlay codes fall
   back to the business-state policy); PRs extending it from public NANPA data are
   welcome.
 - **Number reputation spam-label status stays manual.** The engine computes the
   math (answer-rate trend, carrier spikes); per-number voice spam labels are not a
-  free queryable API — see [REPUTATION.md](packages/number-health/REPUTATION.md).
+  free queryable API. See [REPUTATION.md](packages/number-health/REPUTATION.md).
 - **Coverage expansion.** More countries' calling-hour rules and international
   disclosure matrices are community-maintainable additions.
 
@@ -300,8 +276,8 @@ Giving your own agent a phone? See **[kaicalls-mcp](https://github.com/KaiCalls/
 
 ## License
 
-[MIT](LICENSE) — © 2026 KaiCalls. Provided "AS IS", without warranty (see the
-disclaimer above).
+[MIT](LICENSE) — © 2026 KaiCalls. Provided "AS IS", without warranty (see
+[What it is not](#what-it-is-not)).
 
 ## Sources & prior art
 

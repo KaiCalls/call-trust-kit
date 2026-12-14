@@ -1,8 +1,8 @@
-# Vapi adapter (example)
+# Hosted voice runtime adapter (example)
 
 > Not legal advice. Fictional data only. One of four equal peer adapters.
 
-Shows the three call-trust-kit touchpoints using Vapi's public API surface:
+Shows the three call-trust-kit touchpoints using a hosted voice runtime's public webhook surface:
 
 - **Pre-call:** gate an outbound call on `checkQuietHours()` +
   `evaluateComplianceGate()` before creating the call.

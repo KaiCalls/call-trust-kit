@@ -1,7 +1,7 @@
 /**
- * Vapi adapter example (illustrative; fictional data).
+ * Hosted voice runtime adapter example (illustrative; fictional data).
  *
- * Wires call-trust-kit into Vapi's public assistant-request / first-message and
+ * Wires call-trust-kit into a hosted voice runtime's public assistant-request / first-message and
  * tool-webhook surfaces. No credentials, no network calls — just the decision
  * points, using only documented public shapes.
  */
