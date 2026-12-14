@@ -11,7 +11,6 @@
 [![Tests](https://img.shields.io/badge/tests-72_passing-2563EB?style=flat-square)](#use-it-from-source)
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-2563EB?style=flat-square)](tsconfig.base.json)
 [![Jurisdictions](https://img.shields.io/badge/US_jurisdictions-51-111827?style=flat-square)](#jurisdiction-scope)
-[![GitHub stars](https://img.shields.io/github/stars/KaiCalls/call-trust-kit?style=flat-square&color=2563EB)](https://github.com/KaiCalls/call-trust-kit/stargazers)
 
 **[Quickstart](#quickstart)** · **[CLI](#cli)** · **[Packages](#packages)** · **[Adapters](adapters/)** · **[Docs](#docs)**
 
