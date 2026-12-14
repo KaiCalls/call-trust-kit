@@ -22,7 +22,7 @@ runtime, and call-trust-kit itself is not built on any of them.
 | [LiveKit](./livekit) | Agent entrypoint hook: disclosure on session start, opt-out in the transcription callback |
 | [Pipecat](./pipecat) | Pipeline processor: disclosure on the first bot turn, quiet-hours gate on a frame handler |
 | [Twilio](./twilio) | Programmable Voice/Messaging webhook: quiet-hours gate before dial, disclosure in the first message, STOP handler |
-| [Vapi](./vapi) | Assistant-request / first-message disclosure injection + tool/webhook opt-out handling (public API surface only) |
+| [Hosted voice runtime](./hosted-voice-runtime) | Assistant-request / first-message disclosure injection + tool/webhook opt-out handling (public API surface only) |
 
 Bring your own provider: copy the closest example and swap the three touchpoints
 into your framework's lifecycle hooks.
