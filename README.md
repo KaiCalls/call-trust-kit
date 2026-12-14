@@ -1,18 +1,36 @@
-# call-trust-kit
+<div align="center">
 
-**The missing trust layer for AI phone agents.** Provider-agnostic compliance
-primitives — consent receipts, audit logs, opt-out/DNC events, recording- and
-AI-disclosure decisions, and TCPA quiet-hours checks — plus a phone-number health
-engine and a CLI. Drop-in pure functions + JSON Schemas + templates that frameworks
-deliberately leave to "the developer."
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/trust-hero-dark.png">
+  <img src="assets/trust-hero-light.png" alt="call-trust-kit. Consent, disclosure, quiet hours and opt-out rules for AI phone agents. Pure functions, JSON Schemas, a CLI." width="100%">
+</picture>
 
-> ## ⚠️ Not legal advice
-> call-trust-kit provides **engineering primitives** to help you implement
-> telecom-compliance controls. It is **not legal advice** and **does not
-> guarantee compliance** with the TCPA, FCC/FTC rules, state law, or any
-> regulation. The state-law matrix is a point-in-time snapshot and carries
-> **`[VERIFY]`** markers on every interpretation that needs counsel review.
-> Consult qualified counsel. Using this kit does not make you "compliant."
+<br><br>
+
+[![License: MIT](https://img.shields.io/badge/license-MIT-111827?style=flat-square)](LICENSE)
+[![Tests](https://img.shields.io/badge/tests-72_passing-2563EB?style=flat-square)](#use-it-from-source)
+[![TypeScript](https://img.shields.io/badge/TypeScript-strict-2563EB?style=flat-square)](tsconfig.base.json)
+[![Jurisdictions](https://img.shields.io/badge/US_jurisdictions-51-111827?style=flat-square)](#jurisdiction-scope)
+[![GitHub stars](https://img.shields.io/github/stars/KaiCalls/call-trust-kit?style=flat-square&color=2563EB)](https://github.com/KaiCalls/call-trust-kit/stargazers)
+
+**[Quickstart](#quickstart)** · **[CLI](#cli)** · **[Packages](#packages)** · **[Adapters](adapters/)** · **[Docs](#docs)**
+
+</div>
+
+---
+
+**The trust layer every AI phone agent needs and no framework ships.** Voice frameworks hand you audio in and audio out. Whether you may dial this number at this hour, what you must say in the first sentence, and what happens when the caller says "stop" are left to you. call-trust-kit is that layer: pure functions, JSON Schemas, templates and a CLI you drop into any stack.
+
+```text
+$ call-trust audit opt-out-spoken-violation.json
+
+  [ERROR] opt-out-honored (turn 1): caller opted out but the agent did not acknowledge the opt-out
+  [ERROR] opt-out-honored (turn 2): agent continued soliciting after the caller opted out
+
+  2 error(s), 0 warning(s) — FAIL
+```
+
+That is a real run against a bundled fixture. Violations exit non-zero, so the same check gates a CI pipeline.
 
 ## What it is
 
@@ -23,32 +41,30 @@ deliberately leave to "the developer."
   public-holiday calendars.
 - A **consent-state reducer** encoding the invariant *opt-out always wins*.
 - **JSON Schemas** (draft 2020-12) for consent receipts, opt-out/DNC events,
-  audit log entries, and disclosure decisions — with ajv validators.
+  audit log entries, and disclosure decisions, with ajv validators.
 - **Consent/disclosure templates** and a state-aware renderer.
 - A **transcript + config linter** (`call-trust audit` / `call-trust lint`).
 - A privacy-safe **phone-number health engine** (answer-rate trend + carrier
   failure-spike detection over a hashed call log).
-- Runnable **adapter examples** for LiveKit, Pipecat, Twilio, and other providers
-  (see [`adapters/`](adapters/)).
+- Runnable **adapter examples** for the common voice-agent frameworks and
+  carriers (see [`adapters/`](adapters/)).
 
-## What it is NOT
+## What it is not
 
-- **Not a voice-agent framework.** It plugs into Pipecat / LiveKit / Twilio and
-  other providers (see [`adapters/`](adapters/)); it does not compete with them.
-- **Not a sender.** It decides and templates — it never transmits SMS or calls.
-- **Not a hosted service or dashboard.** Everything runs locally / in your stack.
-- **Not a DNC-registry or A2P registration client.** It models the events; it does
-  not call those APIs.
-- **Not legal advice** (see above).
+- **Not a voice-agent framework.** It plugs into the one you already run.
+- **Not a sender.** It decides and templates; it never transmits a text or a call.
+- **Not a hosted service.** Everything runs locally, in your stack.
+- **Not a DNC-registry or A2P registration client.** It models those events; it
+  does not call those APIs.
+- **Not legal advice.** It gives you engineering controls for telecom rules.
+  Compliance is still a call for your counsel, and every matrix interpretation
+  that needs counsel review carries a **`[VERIFY]`** marker.
 
 ## Install
 
-> **Status: not yet on npm.** The packages below are **not published to the npm
-> registry yet** (`npm publish` is a tracked fast-follow — see [Roadmap](#roadmap)).
-> Until then, **use it from source** with the clone steps below. The `pnpm add`
-> lines are the intended published shape and will 404 today — don't copy them yet.
+Run it from source today. npm packages are next on the [roadmap](#roadmap).
 
-### Use it from source (works today)
+### Use it from source
 
 ```bash
 git clone https://github.com/KaiCalls/call-trust-kit.git
@@ -67,7 +83,7 @@ pnpm check         # lint:no-leak + build + test  (72 tests)
 After `pnpm -r build` you can run the CLI and import the packages from inside the
 workspace — see [CLI](#cli) and [Quickstart](#quickstart).
 
-### Once published (intended shape — not available yet)
+### Once published to npm
 
 ```bash
 pnpm add @kaicalls/compliance-rules @kaicalls/call-trust-schemas
@@ -242,11 +258,11 @@ conservative "unknown" default, documented as such. The matrix is dated
 
 ## Roadmap
 
-Launch ships the schemas, rule engine, templates, linter, number-health engine,
-CLI, and four adapter examples. Honest fast-follows (not yet in v1):
+v1 ships the schemas, rule engine, templates, linter, number-health engine,
+CLI and four adapter examples. Next up:
 
 - **npm publish + CI.** The packages are **not on npm yet**, so today the only
-  install path is [from source](#use-it-from-source-works-today). `pnpm check` is
+  install path is [from source](#use-it-from-source). `pnpm check` is
   green locally, but an automated lint+test+publish GitHub Action is not wired yet,
   and the packages have no published tarball / changelog — every package is `1.0.0`
   with `workspace:*` internal deps. Treat upgrade-safety guarantees as unestablished
@@ -268,11 +284,20 @@ CLI, and four adapter examples. Honest fast-follows (not yet in v1):
 - **Coverage expansion.** More countries' calling-hour rules and international
   disclosure matrices are community-maintainable additions.
 
-## Productized version
+## Built by KaiCalls
 
-Want consent storage, an audit-log service, a hosted dashboard, opt-out
-propagation, and actual sending wired up for you? That's the productized surface —
-you can wire these primitives yourself, or **just call [Kai](https://kaicalls.com)**.
+These are the rules Kai runs on every call it makes and answers. Want the whole
+thing running for you, with consent storage, audit logs, opt-out propagation and
+the phone line itself? That's **[KaiCalls](https://www.kaicalls.com?utm_source=github&utm_medium=call_trust_kit)**.
+Giving your own agent a phone? See **[kaicalls-mcp](https://github.com/KaiCalls/kaicalls-mcp)**.
+
+<div align="center">
+
+<br>
+
+**If this saved you a week of reading telecom law, star the repo ⭐**
+
+</div>
 
 ## License
 
